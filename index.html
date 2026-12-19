@@ -1,0 +1,50 @@
+<!doctype html><html lang="gl"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><link rel="icon" href="data:,"><title>Soutovello</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:#0c1923;color:#ffdfa3;font:16px system-ui;overflow:hidden;height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column}
+canvas{width:min(100vw,177.77dvh);aspect-ratio:16/9;image-rendering:pixelated;outline:none}
+button{color:#ebfffc;background:#162f42e8;border:1px solid #7dafaf;border-radius:16px;font:bold clamp(11px,2.1vmin,16px) system-ui;box-shadow:0 3px #081621;min-height:36px}
+button.on,button:active{background:#ffdf9a;color:#142938}
+nav{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0 2vw;margin-top:3vh}
+section{display:grid;grid-template-columns:repeat(3,var(--b));grid-auto-rows:var(--b);gap:3px}
+:root{--b:clamp(39px,12vw,66px)}
+#up,#down{grid-column:2}#left{grid-column:1}#action{grid-column:span 2;color:#ffda8b;font-size:1.2em}
+#menu{display:flex;gap:6px;flex-direction:column}
+#menu button{padding:0 9px}
+header{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#214b4c,#0b1927);padding:12px;z-index:5}
+h1{font: bold clamp(36px,8vw,80px) Georgia;margin:0}p{color:#d8f6e8;font-size:14px}#play{padding:12px 35px;background:#ffdd96;color:#182941;font-size:18px;margin:auto}
+@media(orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-height:600px){
+:root{--b:clamp(36px,5.4vw,60px)}
+canvas{width:min(72vw,177dvh)}
+nav{position:fixed;bottom:4vh;padding:0 1vw;margin:0;pointer-events:none}
+nav button{pointer-events:auto}
+#menu{position:fixed;top:3vh;right:1vw}
+}
+@media(pointer:fine) and (min-height:601px) and (orientation:landscape){nav{display:none}}
+@media(orientation:portrait){body{gap:1vh}#menu{position:absolute;bottom:4vh;flex-direction:row;left:8vw;right:8vw;justify-content:center}nav{margin-bottom:5vh}}
+header{background:linear-gradient(#08182777,#081827df),url(costa.jpg) center/cover;gap:8px;text-shadow:0 2px 6px #00131e}
+header p{margin:5px 0 12px}a{color:#d1ede9}small{margin-top:10px;font-size:12px}
+@media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-height:600px){
+#menu{left:1vw;right:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+#menu button{padding:0 3px;font-size:11px;min-height:28px}
+:root{--b:clamp(32px,4.1vw,56px)}
+}
+@media (orientation:portrait){#menu{left:0;right:0;gap:4px}#menu button{padding:0 5px}}
+</style>
+<canvas id="canvas" width="960" height="540" tabindex=0></canvas>
+<nav><section><button id="up" data-k="ArrowUp">▲</button><button id="left" data-k="ArrowLeft">◀</button><button data-k="ShiftLeft">Correr</button><button data-k="ArrowRight">▶</button><button id="down" data-k="ArrowDown">▼</button></section>
+<div id="menu"><button data-k="KeyM">Mapa</button><button data-k="KeyN">Música</button><button data-k="KeyI">Mochila</button><button data-k="KeyP">Puntos</button></div>
+<section style="grid-template-columns:repeat(2,var(--b))"><button data-k="Digit1">1</button><button data-k="Digit2">2</button><button data-k="Digit3">3</button><button data-k="Escape">Atrás</button><button id="action" data-k="KeyE">Acción</button></section></nav>
+<header id="start"><h1>Soutovello</h1><p>A merenda da moura · Demo 0.16</p><button id="play">Xogar</button><p id="info">Frechas · E para falar · I para a mochila · M para o mapa</p><small><a target="_blank" rel="noopener" href="creditos.txt">Música e créditos</a> · <a target="_blank" rel="noopener" href="Godot-LICENSE.txt">Godot Engine</a> · <a target="_blank" rel="noopener" href="Inventory-LICENSE.txt">Inventario</a></small></header>
+<script src="godot.js"></script><script>
+const c=document.querySelector('canvas'),info=document.querySelector('#info'),play=document.querySelector('#play');
+const send=(code,down)=>{let key=code.replace('Key','').replace('Digit','').replace('ShiftLeft','Shift');if(key.length===1)key=key.toLowerCase();c.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{key,code,bubbles:true,cancelable:true}))};
+for(const b of document.querySelectorAll('[data-k]')){
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);c.focus();b.classList.add('on');send(b.dataset.k,true)};
+ b.onlostpointercapture=()=>{b.classList.remove('on');send(b.dataset.k,false)}
+}
+play.onclick=async()=>{play.disabled=true;play.textContent='Cargando…';try{
+const engine=new Engine({canvas:c,executable:'godot',mainPack:'godot.pck',canvasResizePolicy:0,focusCanvas:true,persistentPaths:[],onProgress:(a,b)=>{if(b)play.textContent='Cargando '+Math.min(100,Math.floor(100*a/b))+' %'}});
+await engine.startGame();document.querySelector('header').remove();c.focus()
+}catch(e){info.textContent=String(e);play.textContent='Reintentar';play.disabled=false;console.error(e)}}
+</script></html>

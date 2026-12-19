@@ -1,0 +1,25 @@
+# Música de Soutovello
+
+## Aldea
+[RPG village theme](https://opengameart.org/content/rpg-village-theme) ©2017 Emma Andersson (Emma_MA). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Arquivo orixinal rpg_village.wav, sen modificacións.
+
+## Combate
+[Boss Battle Theme](https://opengameart.org/content/boss-battle-theme), variante OGG de Battle RPG Theme. Music by [Cleyton Kauffman](https://soundcloud.com/cleytonkauffman). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Ficheiro renomeado battle.ogg.
+
+O xogo aplica bucles, axustes de volume e transicións durante a reprodución. A tecla N activa ou silencia a música.
+
+## Vitoria
+[Victory](https://opengameart.org/content/victory) de celestialghost8, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Victory.wav renomeado vitoria.wav.
+
+Os efectos do golpe e da chuvia sintetízanse no xogo.
+
+## Cova dos Cristais
+[Cave Theme](https://opengameart.org/content/cave-theme) de Brandon75689, publicada por HaelDB. [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Ficheiro OGG orixinal renomeado cova.ogg.
+
+## Inventario
+Adaptación de [Godot Inventory System de CodingQuests](https://github.com/CodingQuests/godot-inventory-system/tree/649b313418e5be08f7e6297336ca52741e853421), [licenza MIT](Inventory-LICENSE.txt). Usamos Item, InventorySlot e Inventory con precargas explícitas e sen a persistencia de inventario. Interface de teclado propia de Soutovello.
+O Apalpador — [Carol of Bells - sinister](https://opengameart.org/content/carol-of-bells-sinister), Bobjt. [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Conversión de MP3 a Ogg Vorbis para o bucle.
+
+
+## Porto da Laxe
+Music by [Matthew Pablo](https://www.matthewpablo.com/) — [Ireland’s Coast (Game Edition)](https://opengameart.org/content/irelands-coast-game-edition), [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/). Converted from MP3 to Ogg Vorbis for looping in Godot. Independent synthesized surf mixed in-game.
